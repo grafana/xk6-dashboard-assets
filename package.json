@@ -15,15 +15,12 @@
     "url": "https://github.com/grafana/xk6-dashboard/issues"
   },
   "scripts": {
-    "build": "lerna run build",
-    "dev": "lerna run dev --parallel",
-    "lint": "lerna run lint",
-    "format": "lerna run format",
-    "clean": "lerna run clean",
+    "build": "yarn workspaces foreach -A --exclude xk6-dashboard-assets -pt --topological-dev run build",
+    "dev": "yarn workspaces foreach -A --exclude xk6-dashboard-assets -pi -j unlimited run dev",
+    "lint": "yarn workspaces foreach -A --exclude xk6-dashboard-assets -p run lint",
+    "format": "yarn workspaces foreach -A --exclude xk6-dashboard-assets -p run format",
+    "clean": "yarn workspaces foreach -A --exclude xk6-dashboard-assets -p run clean",
     "test": "go test ."
-  },
-  "devDependencies": {
-    "lerna": "9.0.7"
   },
   "workspaces": [
     "packages/*"
